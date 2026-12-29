@@ -80,12 +80,11 @@ jobs:
     strategy:
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
-        cibw_archs: ["auto"]
         cfg:
-          - {python-version: '3.10', cibw-build: 'cp310-*'}
-          - {python-version: '3.11', cibw-build: 'cp311-*'}
-          - {python-version: '3.12', cibw-build: 'cp312-*'}
-          - {python-version: '3.13', cibw-build: 'cp313-*'}
+          - {python-version: '3.10', cibw-build: 'cp310-*', cibw_archs: 'auto'}
+          - {python-version: '3.11', cibw-build: 'cp311-*', cibw_archs: 'auto'}
+          - {python-version: '3.12', cibw-build: 'cp312-*', cibw_archs: 'auto'}
+          - {python-version: '3.13', cibw-build: 'cp313-*', cibw_archs: 'auto'}
           - {python-version: '3.14', cibw-build: 'cp314-*', cibw_archs: 'x64'}
         should-release:
           - ${{ github.event_name == 'push' && contains(github.ref, 'refs/tags') }}
@@ -102,7 +101,7 @@ jobs:
         with:
           python-version: ${{ matrix.cfg.python-version }}
           cibw-build: ${{ matrix.cfg.cibw-build }}
-          cibw-archs: ${{ matrix.cibw_archs }}
+          cibw-archs: ${{ matrix.cfg.cibw_archs }}
           operating-system: ${{ matrix.os }}
           library-name: ${{ env.LIBRARY_NAME }}
 
