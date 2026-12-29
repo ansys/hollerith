@@ -85,7 +85,7 @@ jobs:
           - {python-version: '3.11', cibw-build: 'cp311-*', cibw_archs: 'auto'}
           - {python-version: '3.12', cibw-build: 'cp312-*', cibw_archs: 'auto'}
           - {python-version: '3.13', cibw-build: 'cp313-*', cibw_archs: 'auto'}
-          - {python-version: '3.14', cibw-build: 'cp314-*', cibw_archs: 'x64'}
+          - {python-version: '3.14', cibw-build: 'cp314-*', cibw_archs: 'auto64'}
         should-release:
           - ${{ github.event_name == 'push' && contains(github.ref, 'refs/tags') }}
         exclude:
